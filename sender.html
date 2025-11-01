@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Gửi lời tỏ tình 💌</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f9a8d4, #f472b6);
+      color: white;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    textarea {
+      width: 80%;
+      height: 120px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      resize: none;
+      outline: none;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      background: #ec4899;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #db2777;
+    }
+    input {
+      width: 80%;
+      margin-top: 20px;
+      padding: 8px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 Viết lời tỏ tình của bạn 💌</h1>
+  <textarea id="message" placeholder="Nhập lời tỏ tình tại đây..."></textarea><br>
+  <button onclick="generateLink()">Tạo link chia sẻ 💞</button>
+  <input type="text" id="shareLink" readonly placeholder="Link chia sẻ sẽ hiển thị ở đây">
+  <button onclick="copyLink()">📋 Sao chép link</button>
+
+  <script>
+    function generateLink() {
+      const msg = encodeURIComponent(document.getElementById("message").value);
+      if (!msg) {
+        alert("Vui lòng nhập lời tỏ tình trước!");
+        return;
+      }
+      const link = `receiver.html?msg=${msg}`;
+      document.getElementById("shareLink").value = link;
+    }
+
+    function copyLink() {
+      const input = document.getElementById("shareLink");
+      if (!input.value) {
+        alert("Chưa có link để sao chép!");
+        return;
+      }
+      navigator.clipboard.writeText(input.value)
+        .then(() => alert("Đã sao chép link 💕"))
+        .catch(() => alert("Không sao chép được 😢"));
+    }
+  </script>
+</body>
+</html>
